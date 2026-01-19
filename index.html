@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Borang Maklumat Guru Muzik</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>BORANG MAKLUMAT GURU<br>
+PANITIA PENDIDIKAN MUZIK<br>
+SK PERUMAHAN TAMPOI 2</h2>
+
+<form id="borang">
+
+<table>
+<tr><td class="label">Nama Guru</td><td><input name="nama_guru"></td></tr>
+<tr><td class="label">No Fail JPNJ</td><td><input name="fail_jpnj"></td></tr>
+<tr><td class="label">Nama Sekolah</td><td><input name="nama_sekolah"></td></tr>
+<tr><td class="label">No Telefon Sekolah</td><td><input name="telefon_sekolah"></td></tr>
+<tr><td class="label">Tarikh Lantikan</td><td><input type="date" name="tarikh_lantik"></td></tr>
+<tr><td class="label">Telefon Bimbit</td><td><input name="telefon_bimbit"></td></tr>
+<tr><td class="label">E-mel</td><td><input name="emel"></td></tr>
+<tr><td class="label">Opsyen</td><td><input name="opsyen"></td></tr>
+<tr><td class="label">Ketua Panitia</td><td><input name="ketua_panitia"></td></tr>
+<tr><td class="label">Guru Cemerlang</td><td><input name="guru_cemerlang"></td></tr>
+<tr><td class="label">Kelulusan Akademik</td><td><input name="akademik"></td></tr>
+<tr><td class="label">Kelulusan Ikhtisas</td><td><input name="ikhtisas"></td></tr>
+</table>
+
+<h3>Bilangan Kelas Diajar</h3>
+<table>
+<tr>
+<th>Tahun 1</th><th>Tahun 2</th><th>Tahun 3</th>
+<th>Tahun 4</th><th>Tahun 5</th><th>Tahun 6</th>
+</tr>
+<tr>
+<td><input name="tahun1"></td>
+<td><input name="tahun2"></td>
+<td><input name="tahun3"></td>
+<td><input name="tahun4"></td>
+<td><input name="tahun5"></td>
+<td><input name="tahun6"></td>
+</tr>
+</table>
+
+<h3>Maklumat Tambahan</h3>
+<textarea name="pengalaman" placeholder="Pengalaman Mengajar Pendidikan Muzik"></textarea>
+<textarea name="kursus_hadir" placeholder="Kursus Pernah Dihadiri"></textarea>
+<input name="kursus_tarikh" placeholder="Tarikh Kursus">
+<input name="kursus_anjuran" placeholder="Anjuran">
+<textarea name="kursus_perlu" placeholder="Kursus Diperlukan"></textarea>
+
+<button type="submit">HANTAR BORANG</button>
+<p id="status"></p>
+
+</form>
+
+<script>
+const form = document.getElementById("borang");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  fetch("https://script.google.com/macros/s/AKfycbyUXfjeIqxwiRwOsHTK6atmFIx0DUXqJ-M90e9XdO5jnUHite-COe6c_ipJRu-l5plq1w/exec", {
+    method: "POST",
+    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+  })
+  .then(() => document.getElementById("status").innerText="Maklumat berjaya dihantar");
+});
+</script>
+
+</body>
+</html>
